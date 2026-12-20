@@ -2,10 +2,9 @@
 # SPDX-License-Identifier: Apache-2.0
 
 description: |
-  STMicroelectronics ST25R100 13.56 MHz NFC transceiver on SPI.
-  Use SPI mode 1 (CPOL=0, CPHA=1), MSB first, with active-low chip select.
-  The device supports SPI clocks up to 6 MHz, subject to the supply
-  and timing conditions in its datasheet.
+  STMicroelectronics ST25R100 13.56 MHz NFC transceiver.
+  SPI mode 1 (CPOL=0, CPHA=1), MSB first, active-low chip select; up to
+  6 MHz subject to the datasheet supply and timing conditions.
 
 compatible: "st,st25r100"
 
@@ -15,17 +14,15 @@ properties:
   irq-gpios:
     type: phandle-array
     description: |
-      Active-high interrupt output from the transceiver. Configure the host
-      GPIO as an input. Optional when software polls the interrupt registers
-      over SPI. Omitting this property does not disconnect a wired IRQ pin;
-      the host must not drive against the transceiver output.
+      Active-high interrupt output; configure the host pin as an input.
+      Optional when polling registers over SPI, but a connected host pin
+      must remain an input even if this property is omitted.
 
   reset-gpios:
     type: phandle-array
     description: |
-      Active-high reset input. Keep it low during normal operation.
-      Host control is needed unless external hardware supplies a defined
-      inactive level; only in that case may this property be omitted.
-      Do not leave RESET floating or drive it against a fixed ground strap.
-      Reset timing applies at the chip pin, including any external RC delay.
-      Observe the datasheet boot delay after reset release before SPI access.
+      Active-high reset input; keep low during normal operation.
+      Omit only if external hardware provides a defined inactive level.
+      Never leave RESET floating or drive against a ground strap.
+      Meet reset timing at the chip pin, including external RC delays,
+      then wait the datasheet boot time after release before SPI access.
