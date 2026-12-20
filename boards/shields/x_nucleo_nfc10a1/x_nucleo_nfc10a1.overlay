@@ -1,0 +1,68 @@
+/*
+ * SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+#include <zephyr/dt-bindings/gpio/arduino-header-r3.h>
+
+/* UM3414 Rev 2, Figures 3 and 4. */
+/ {
+	/* Optional indicators; disabling this node does not remove their loads. */
+	x_nucleo_nfc10a1_leds: x-nucleo-nfc10a1-leds {
+		compatible = "gpio-leds";
+
+		led1_x_nucleo_nfc10a1: led-1 {
+			gpios = <&arduino_header ARDUINO_HEADER_R3_A1 GPIO_ACTIVE_HIGH>;
+			label = "NFC10A1 LED101";
+		};
+
+		led2_x_nucleo_nfc10a1: led-2 {
+			gpios = <&arduino_header ARDUINO_HEADER_R3_A2 GPIO_ACTIVE_HIGH>;
+			label = "NFC10A1 LED102";
+		};
+
+		led3_x_nucleo_nfc10a1: led-3 {
+			gpios = <&arduino_header ARDUINO_HEADER_R3_A3 GPIO_ACTIVE_HIGH>;
+			label = "NFC10A1 LED103";
+		};
+
+		led4_x_nucleo_nfc10a1: led-4 {
+			gpios = <&arduino_header ARDUINO_HEADER_R3_D7 GPIO_ACTIVE_HIGH>;
+			label = "NFC10A1 LED104";
+		};
+
+		led5_x_nucleo_nfc10a1: led-5 {
+			gpios = <&arduino_header ARDUINO_HEADER_R3_D6 GPIO_ACTIVE_HIGH>;
+			label = "NFC10A1 LED105";
+		};
+
+		led6_x_nucleo_nfc10a1: led-6 {
+			gpios = <&arduino_header ARDUINO_HEADER_R3_D5 GPIO_ACTIVE_HIGH>;
+			label = "NFC10A1 LED106";
+		};
+	};
+};
+
+&arduino_spi {
+	/* CS is active low; keep it high between transactions. */
+	cs-gpios = <&arduino_header ARDUINO_HEADER_R3_D10 GPIO_ACTIVE_LOW>;
+	status = "okay";
+
+	st25r200_x_nucleo_nfc10a1: nfc@0 {
+		compatible = "st,st25r200";
+		reg = <0>;
+		spi-max-frequency = <4000000>;
+		spi-cpha;
+		spi-cs-setup-delay-ns = <25>;
+		spi-cs-hold-delay-ns = <25>;
+		/* Optional for polling, but physically connected: host input only. */
+		irq-gpios = <&arduino_header ARDUINO_HEADER_R3_A0 GPIO_ACTIVE_HIGH>;
+		/*
+		 * Required host control on the default assembly: low to operate.
+		 * R211 is absent, isolating the R210/C216 pull-down from RESET;
+		 * R212 (ground strap) is also absent. Do not leave D8 floating.
+		 * Open ST6 or remove R108 before fitting R212 and reusing D8.
+		 */
+		reset-gpios = <&arduino_header ARDUINO_HEADER_R3_D8 GPIO_ACTIVE_HIGH>;
+	};
+};
