@@ -226,6 +226,7 @@ egis	Egis Technology Inc
 einfochips	Einfochips
 eink	E Ink Corporation
 elan	Elan Microelectronic Corp.
+elechouse	ELECHOUSE
 electronut	Electronut Labs
 element14	Element14 (A Premier Farnell Company)
 elgin	Elgin S/A.

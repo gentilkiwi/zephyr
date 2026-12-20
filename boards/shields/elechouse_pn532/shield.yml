@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+shields:
+  - name: elechouse_pn532_spi
+    full_name: Elechouse PN532 V3/V4 (SPI)
+    vendor: elechouse
+
+  - name: elechouse_pn532_i2c
+    full_name: Elechouse PN532 V3/V4 (I2C)
+    vendor: elechouse
+
+  - name: elechouse_pn532_hsu
+    full_name: Elechouse PN532 V3/V4 (HSU)
+    vendor: elechouse

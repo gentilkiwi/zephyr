@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+description: NXP PN532 NFC controller on I2C
+
+compatible: "nxp,pn532"
+
+include: [i2c-device.yaml, "nxp,pn532-common.yaml"]

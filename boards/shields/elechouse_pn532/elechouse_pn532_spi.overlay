@@ -1,0 +1,21 @@
+/*
+ * SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+#include <zephyr/dt-bindings/gpio/gpio.h>
+
+/* Selectors 1/2: OFF/ON. J2: SCK 1, MISO 2, MOSI 3; host bus pin configuration. */
+&elechouse_pn532_spi {
+	cs-gpios = <&elechouse_pn532_header 4 GPIO_ACTIVE_LOW>;
+	status = "okay";
+
+	elechouse_pn532: nfc@0 {
+		compatible = "nxp,pn532";
+		reg = <0>;
+		/* Reduce this limit if required by the host or wiring. */
+		spi-max-frequency = <5000000>;
+		spi-lsb-first;
+		/* IRQ (J2.7) and reset (J1.1) are optional, unwired by default. */
+	};
+};

@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+description: NXP PN532 NFC controller on UART
+
+compatible: "nxp,pn532"
+
+include: [uart-device.yaml, "nxp,pn532-common.yaml"]

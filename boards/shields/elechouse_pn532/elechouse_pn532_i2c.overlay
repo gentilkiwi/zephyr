@@ -1,0 +1,14 @@
+/*
+ * SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/* Selectors 1/2: ON/OFF. JP1.1 = host SCL, JP1.2 = host SDA. */
+&elechouse_pn532_i2c {
+	status = "okay";
+
+	elechouse_pn532: nfc@24 {
+		compatible = "nxp,pn532";
+		reg = <0x24>; /* 7-bit address; no IRQ or reset wire required. */
+	};
+};

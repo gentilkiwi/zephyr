@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+description: |
+  Elechouse PN532 V3/V4 eight-position header (J2 in the V3 schematic).
+
+  J2 pin order:
+    1 SCK   2 MISO   3 MOSI   4 SS   5 VCC   6 GND   7 IRQ   8 RSTO
+
+  The host provides elechouse_pn532_spi on SCK/MISO/MOSI; SS is active low.
+  IRQ wiring is optional for polling. IRQ and RSTO are module outputs:
+  never drive them from the host or use RSTO as a reset input.
+  Do not map supply or ground pins as GPIOs.
+
+  JP1: 1 SCL/RXD, 2 SDA/TXD, 3 VCC, 4 GND. In I2C mode,
+  elechouse_pn532_i2c provides SCL/SDA. In HSU mode,
+  elechouse_pn532_serial connects host TX to module RXD (1) and
+  host RX to module TXD (2). JP1.1/JP1.2 share PN532 pins 27/28
+  with J2.4/J2.3 through level shifters; leave the unused interface
+  disconnected. Auxiliary connector J1 is not mapped.
+
+compatible: "elechouse,pn532-header"
+
+include: [gpio-nexus.yaml, base.yaml]

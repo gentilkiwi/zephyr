@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+description: Common properties of the NXP PN532 NFC controller
+
+include: base.yaml
+
+properties:
+  irq-gpios:
+    type: phandle-array
+    description: |
+      Optional host input from P70_IRQ, active low with normal firmware.
+      Omit if unwired. A connected host pin must remain an input,
+      including when polling.
+
+  reset-gpios:
+    type: phandle-array
+    description: |
+      Optional active-low RSTPD_N reset and power-down input.
+      RSTOUT_N is a separate output and cannot be used for this property.

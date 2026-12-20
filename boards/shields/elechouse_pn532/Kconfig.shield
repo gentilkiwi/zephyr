@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+config SHIELD_ELECHOUSE_PN532_SPI
+	def_bool $(shields_list_contains,elechouse_pn532_spi)
+
+config SHIELD_ELECHOUSE_PN532_I2C
+	def_bool $(shields_list_contains,elechouse_pn532_i2c)
+
+config SHIELD_ELECHOUSE_PN532_HSU
+	def_bool $(shields_list_contains,elechouse_pn532_hsu)

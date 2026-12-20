@@ -1,0 +1,15 @@
+/*
+ * SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/* Selectors 1/2: OFF/OFF. Host TX -> JP1.1 RXD; host RX <- JP1.2 TXD. */
+/* Startup: 115200 baud, 8N1, no flow control. */
+&elechouse_pn532_serial {
+	current-speed = <115200>;
+	status = "okay";
+
+	elechouse_pn532: nfc {
+		compatible = "nxp,pn532";
+	};
+};
