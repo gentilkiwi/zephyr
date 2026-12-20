@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 Benjamin DELPY
+# SPDX-License-Identifier: Apache-2.0
+
+identifier: hydrabus
+name: HydraBus
+type: mcu
+arch: arm
+toolchain:
+  - zephyr
+  - gnuarmemb
+ram: 128
+flash: 1024
+supported:
+  - gpio
+  - usbd
+  - usb_device
+  - rtc
+  - watchdog
+  - backup_sram
+vendor: bvernoux

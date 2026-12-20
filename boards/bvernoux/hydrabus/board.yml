@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 Benjamin DELPY
+# SPDX-License-Identifier: Apache-2.0
+
+board:
+  name: hydrabus
+  full_name: HydraBus
+  vendor: bvernoux
+  socs:
+    - name: stm32f405xx

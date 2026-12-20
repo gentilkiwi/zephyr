@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 Benjamin DELPY
+# SPDX-License-Identifier: Apache-2.0
+
+description: |
+  GPIO nexus for the HydraBus expansion connector: J1 (2x7), J2 and J3 (2x10).
+  Contact numbers include the power contacts at the ends of each complete row.
+  Use HYDRABUS_J1(pin), HYDRABUS_J2(pin) and HYDRABUS_J3(pin) from
+  <zephyr/dt-bindings/gpio/hydrabus-header.h>. The pin cell is 0x100, 0x200 or
+  0x300 plus the contact number; the second cell contains GPIO flags.
+
+  Viewed from the top with USB ports at the top, J2 is on the left, J3 on the
+  right and J1 at the bottom. J2/J3 contact pairs run from top to bottom;
+  J1 pairs run from left to right. Odd contacts are left on J2/J3 and in the
+  bottom row on J1. The board documentation illustrates the complete layout.
+
+  Non-GPIO contacts:
+    J1: 13 = 3V3, 14 = GND.
+    J2: 1 = VUSB, 2 = GND, 6 = BOOT0, 19 = 3V3, 20 = GND.
+    J3: 1 = GND, 2 = VUSB, 19 = GND, 20 = 3V3.
+
+  Power, ground and BOOT0 contacts have no GPIO mapping. The board CAD numbers
+  the central signal headers separately from the power pads: its J2/J3 signal
+  pad numbers are two less than the complete connector numbers used here.
+  GPIO mappings do not select peripheral alternate functions. Board pinctrl
+  nodes define the bus routes; applications must account for shared onboard
+  peripherals before driving a pin.
+
+compatible: "bvernoux,hydrabus-header"
+
+include: [gpio-nexus.yaml, base.yaml]

@@ -1,0 +1,228 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="780" viewBox="40 40 720 780" role="img" aria-labelledby="title desc">
+<!-- SPDX-FileCopyrightText: Copyright (c) 2026 Benjamin DELPY
+     SPDX-License-Identifier: Apache-2.0 -->
+<title id="title">HydraBus connectors</title>
+<desc id="desc">Numbered expansion and SWD contacts, GPIOs and onboard connections. Italic bus functions are application-selectable routes.</desc>
+<style>
+text{font-family:Arial,sans-serif;fill:#253647;font-size:12px}
+.heading{font-size:16px;font-weight:bold}.small{font-size:11px;fill:#526577}
+.usb text{font-size:11px}.usb .heading{font-size:15px}.usb .small{font-size:10px}
+.number{font-size:10.5px;font-weight:bold;text-anchor:middle;dominant-baseline:central;fill:currentColor}
+.gpio{color:#14705a}.shared{color:#24619b}.power{color:#a34809}.ground{color:#697581}.boot{color:#7d3c98}
+.net,.labels text{font-size:13px;dominant-baseline:central}.function,.labels tspan{font-size:12.5px;fill:#526577}
+.route{font-style:italic}.part{fill:#fff;stroke:#718496;stroke-width:1.5}
+.header{fill:#e2e8ed;stroke:#a8b7c5}.optional{stroke-dasharray:5 3}
+</style>
+<defs><circle id="contact" r="8" fill="white" stroke="currentColor" stroke-width="1.5"/>
+<g id="p1"><rect x="-8" y="-8" width="16" height="16" rx="2" fill="white" stroke="currentColor" stroke-width="2"/><text class="number">1</text></g>
+<g id="p2"><use href="#contact"/><text class="number">2</text></g>
+<g id="p3"><use href="#contact"/><text class="number">3</text></g>
+<g id="p4"><use href="#contact"/><text class="number">4</text></g>
+<g id="p5"><use href="#contact"/><text class="number">5</text></g>
+<g id="p6"><use href="#contact"/><text class="number">6</text></g>
+<g id="p7"><use href="#contact"/><text class="number">7</text></g>
+<g id="p8"><use href="#contact"/><text class="number">8</text></g>
+<g id="p9"><use href="#contact"/><text class="number">9</text></g>
+<g id="p10"><use href="#contact"/><text class="number">10</text></g>
+<g id="p11"><use href="#contact"/><text class="number">11</text></g>
+<g id="p12"><use href="#contact"/><text class="number">12</text></g>
+<g id="p13"><use href="#contact"/><text class="number">13</text></g>
+<g id="p14"><use href="#contact"/><text class="number">14</text></g>
+<g id="p15"><use href="#contact"/><text class="number">15</text></g>
+<g id="p16"><use href="#contact"/><text class="number">16</text></g>
+<g id="p17"><use href="#contact"/><text class="number">17</text></g>
+<g id="p18"><use href="#contact"/><text class="number">18</text></g>
+<g id="p19"><use href="#contact"/><text class="number">19</text></g>
+<g id="p20"><use href="#contact"/><text class="number">20</text></g></defs>
+<rect x="40" y="40" width="720" height="780" rx="8" fill="white"/>
+<text x="400" y="67" class="heading" text-anchor="middle">HydraBus</text>
+<rect x="180" y="100" width="440" height="592" rx="22" fill="#eff5f5" stroke="#628d87" stroke-width="2"/>
+<g class="usb" text-anchor="middle">
+<text x="300" y="67">PA11 D− · PA12 D+</text>
+<rect x="253" y="82" width="94" height="67" rx="13" class="part"/>
+<rect x="265" y="90" width="70" height="11" rx="5" fill="#445363"/>
+<text x="300" y="121" class="heading">USB1</text><text x="300" y="138" class="small">OTG FS · DFU</text>
+<text x="500" y="67">PB14 D− · PB15 D+</text>
+<rect x="453" y="82" width="94" height="67" rx="13" class="part"/>
+<rect x="465" y="90" width="70" height="11" rx="5" fill="#445363"/>
+<text x="500" y="121" class="heading">USB2</text><text x="500" y="138" class="small">OTG HS · FS PHY</text>
+</g>
+<g text-anchor="middle">
+<path d="M347 122H453m-53 0v10" fill="none" stroke="#a34809" stroke-width="1.5"/>
+<circle cx="400" cy="122" r="3" fill="#a34809"/>
+<text x="400" y="112" style="fill:#a34809">VUSB</text>
+<text x="400" y="145" class="net">PB13 · <tspan class="function">detect</tspan></text>
+</g>
+<path d="M547 122H628" stroke="#718496" stroke-dasharray="3 3"/>
+<text x="634" y="122" class="net">PB12 · <tspan class="function">OTG ID</tspan></text>
+<text x="634" y="142" class="small route">only &lt; USB-C</text>
+<g stroke="#718496" fill="white"><rect x="244" y="180" width="32" height="18" rx="3"/><rect x="244" y="207" width="32" height="18" rx="3"/></g>
+<path d="M250 189h20m-20 27h20" stroke="#253647" stroke-width="5"/>
+<circle cx="228" cy="189" r="5" fill="#f2bd34" stroke="#a77b0a"/>
+<text x="215" y="193" text-anchor="end">ULED</text>
+<text x="287" y="193">PA4 · JMP_ULED</text>
+<text x="287" y="220">PA0 / BOOT0 · JMP_UBTN</text>
+<circle cx="520" cy="185" r="4" fill="#db982a"/><text x="532" y="189" class="small">USB LED · VUSB</text>
+<circle cx="520" cy="205" r="4" fill="#72ae58"/><text x="532" y="209" class="small">PWR LED · 3V3</text>
+<rect x="169" y="212" width="52" height="27" rx="3" class="part"/>
+<rect x="169" y="248" width="52" height="27" rx="3" class="part"/>
+<path d="M158 225h11m-11 36h11" stroke="#718496"/>
+<text x="152" y="229" text-anchor="end">UBTN · PA0</text>
+<text x="152" y="265" text-anchor="end">RESET · NRST</text>
+<rect x="356" y="238" width="116" height="70" rx="6" class="part optional"/>
+<text x="414" y="260" text-anchor="middle"><tspan class="heading">J4</tspan> · microSD</text>
+<text x="414" y="278" text-anchor="middle">PC8, PC9, PC10</text>
+<text x="414" y="296" text-anchor="middle">PC11, PC12, PD2</text>
+<rect x="202" y="299" width="48" height="292" rx="7" class="header"/>
+<rect x="550" y="299" width="48" height="292" rx="7" class="header"/>
+<text x="226" y="293" text-anchor="middle" class="heading">J2</text>
+<text x="574" y="293" text-anchor="middle" class="heading">J3</text>
+<rect x="296" y="636" width="168" height="48" rx="7" class="header"/>
+<text x="284" y="664" text-anchor="end" class="heading">J1</text>
+<rect x="492" y="419" width="24" height="172" rx="6" class="header"/>
+<text x="504" y="614" text-anchor="middle" class="heading">J5 · SWD</text>
+<g class="shared" transform="translate(214, 310)">
+<use href="#p1" class="power"/>
+<use href="#p2" x="24" class="ground"/>
+<use href="#p3" y="30"/>
+<use href="#p4" x="24" y="30" class="gpio"/>
+<use href="#p5" y="60" class="gpio"/>
+<use href="#p6" x="24" y="60" class="boot"/>
+<use href="#p7" y="90"/>
+<use href="#p8" x="24" y="90"/>
+<use href="#p9" y="120"/>
+<use href="#p10" x="24" y="120"/>
+<use href="#p11" y="150"/>
+<use href="#p12" x="24" y="150"/>
+<use href="#p13" y="180" class="gpio"/>
+<use href="#p14" x="24" y="180"/>
+<use href="#p15" y="210" class="gpio"/>
+<use href="#p16" x="24" y="210"/>
+<use href="#p17" y="240" class="gpio"/>
+<use href="#p18" x="24" y="240" class="gpio"/>
+<use href="#p19" y="270" class="power"/>
+<use href="#p20" x="24" y="270" class="ground"/>
+</g>
+<g class="shared" transform="translate(562, 310)">
+<use href="#p1" class="ground"/>
+<use href="#p2" x="24" class="power"/>
+<use href="#p3" y="30" class="gpio"/>
+<use href="#p4" x="24" y="30"/>
+<use href="#p5" y="60" class="gpio"/>
+<use href="#p6" x="24" y="60"/>
+<use href="#p7" y="90"/>
+<use href="#p8" x="24" y="90" class="gpio"/>
+<use href="#p9" y="120"/>
+<use href="#p10" x="24" y="120"/>
+<use href="#p11" y="150" class="gpio"/>
+<use href="#p12" x="24" y="150"/>
+<use href="#p13" y="180" class="gpio"/>
+<use href="#p14" x="24" y="180"/>
+<use href="#p15" y="210" class="gpio"/>
+<use href="#p16" x="24" y="210"/>
+<use href="#p17" y="240" class="gpio"/>
+<use href="#p18" x="24" y="240"/>
+<use href="#p19" y="270" class="ground"/>
+<use href="#p20" x="24" y="270" class="power"/>
+</g>
+<g class="shared" transform="translate(308, 648)">
+<use href="#p1" y="24" class="gpio"/>
+<use href="#p2" class="gpio"/>
+<use href="#p3" x="24" y="24" class="gpio"/>
+<use href="#p4" x="24"/>
+<use href="#p5" x="48" y="24" class="boot"/>
+<use href="#p6" x="48"/>
+<use href="#p7" x="72" y="24"/>
+<use href="#p8" x="72"/>
+<use href="#p9" x="96" y="24"/>
+<use href="#p10" x="96"/>
+<use href="#p11" x="120" y="24"/>
+<use href="#p12" x="120"/>
+<use href="#p13" x="144" y="24" class="power"/>
+<use href="#p14" x="144" class="ground"/>
+</g>
+<g class="shared" transform="translate(504, 430)">
+<use href="#p1" class="power"/>
+<use href="#p2" y="30"/>
+<use href="#p3" y="60" class="ground"/>
+<use href="#p4" y="90"/>
+<use href="#p5" y="120" class="boot"/>
+<use href="#p6" y="150" class="ground"/>
+</g>
+<path d="M172 310h33M595 310h33M172 340h33M595 340h33M172 370h33M595 370h33M172 400h33M595 400h33M172 430h33M595 430h33M172 460h33M595 460h33M172 490h33M595 490h33M172 520h33M595 520h33M172 550h33M595 550h33M172 580h33M595 580h33" stroke="#b2c3cd"/>
+<path d="M514 383h21v7M514 413h21v7" fill="none" stroke="#526577" stroke-dasharray="2 2"/>
+<g class="labels" transform="translate(166 310)" text-anchor="end">
+<text>VUSB</text>
+<text y="30">PA0<tspan x="-38">UBTN</tspan></text>
+<text y="60">PA1</text>
+<text y="90">PA2<tspan x="-38" class="route">USART2 TX</tspan></text>
+<text y="120">PA3<tspan x="-38" class="route">USART2 RX</tspan></text>
+<text y="150">PA4<tspan x="-38">ULED</tspan></text>
+<text y="180">PA5</text>
+<text y="210">PA6</text>
+<text y="240">PA7</text>
+<text y="270">3V3</text>
+</g>
+<g class="labels" transform="translate(252 310)">
+<text>GND</text>
+<text y="30">PA15</text>
+<text y="60">BOOT0</text>
+<text y="90">PD2<tspan x="38">SD CMD</tspan></text>
+<text y="120">PA12<tspan x="38">USB1 D+</tspan></text>
+<text y="150">PA11<tspan x="38">USB1 D−</tspan></text>
+<text y="180">PA10<tspan x="38" class="route">USART1 RX</tspan></text>
+<text y="210">PA9<tspan x="38" class="route">USART1 TX</tspan></text>
+<text y="240">PA8</text>
+<text y="270">GND</text>
+</g>
+<g class="labels" transform="translate(548 310)" text-anchor="end">
+<text>GND</text>
+<text y="30">PC0</text>
+<text y="60">PC1</text>
+<text y="90">PC2<tspan x="-38" y="73" class="route">SPI2 MISO</tspan></text>
+<text y="120">PC3<tspan x="-38" y="103" class="route">SPI2 MOSI</tspan></text>
+<text y="150">PC4</text>
+<text y="180">PC5</text>
+<text y="210">PC6</text>
+<text y="240">PC7</text>
+<text y="270">GND</text>
+</g>
+<g class="labels" transform="translate(634 310)">
+<text>VUSB</text>
+<text y="30">PC15<tspan x="38">LSE (optional)</tspan></text>
+<text y="60">PC14<tspan x="38">LSE (optional)</tspan></text>
+<text y="90">PC13</text>
+<text y="120">PC12<tspan x="38">SD CLK</tspan></text>
+<text y="150">PC11<tspan x="38">SD D3</tspan></text>
+<text y="180">PC10<tspan x="38">SD D2</tspan></text>
+<text y="210">PC9<tspan x="38">SD D1</tspan></text>
+<text y="240">PC8<tspan x="38">SD D0</tspan></text>
+<text y="270">3V3</text>
+</g>
+<g class="labels" transform="translate(308 630) rotate(-90)">
+<text>PB11</text>
+<text y="24">PB10<tspan x="38" class="route">SPI2 SCK</tspan></text>
+<text y="48">PB9<tspan x="38" class="route">CAN1 TX</tspan></text>
+<text y="72">PB8<tspan x="38" class="route">CAN1 RX</tspan></text>
+<text y="96">PB7<tspan x="38" class="route">I²C1 SDA</tspan></text>
+<text y="120">PB6<tspan x="38" class="route">I²C1 SCL</tspan></text>
+<text y="144">GND</text>
+</g>
+<g class="labels" transform="translate(308 704) rotate(-90)" text-anchor="end">
+<text>PB0</text>
+<text y="24">PB1</text>
+<text y="48">PB2<tspan x="-38">BOOT1</tspan></text>
+<text y="72">PB3<tspan x="-38" class="route">SPI1 SCK</tspan></text>
+<text y="96">PB4<tspan x="-38" class="route">SPI1 MISO</tspan></text>
+<text y="120">PB5<tspan x="-38" class="route">SPI1 MOSI</tspan></text>
+<text y="144">3V3</text>
+</g>
+<g class="labels" transform="translate(490 430)" text-anchor="end">
+<text>3V3</text>
+<text y="30">PA14<tspan x="-38">SWCLK</tspan></text>
+<text y="60">GND</text>
+<text y="90">PA13<tspan x="-38">SWDIO</tspan></text>
+<text y="120">NRST</text>
+<text y="150">NC</text>
+</g>
+</svg>

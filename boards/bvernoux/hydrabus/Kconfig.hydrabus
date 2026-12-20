@@ -1,0 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 Benjamin DELPY
+# SPDX-License-Identifier: Apache-2.0
+
+config BOARD_HYDRABUS
+	select SOC_STM32F405XX

@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 Benjamin DELPY
+# SPDX-License-Identifier: Apache-2.0
+
+if BOARD_HYDRABUS
+
+source "boards/common/usb/Kconfig.cdc_acm_serial.defconfig"
+
+endif # BOARD_HYDRABUS

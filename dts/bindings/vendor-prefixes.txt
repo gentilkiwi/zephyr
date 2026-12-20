@@ -129,6 +129,7 @@ broadmobi	Shanghai Broadmobi Communication Technology Co.,Ltd.
 bticino	Bticino International
 buffalo	Buffalo, Inc.
 bur	B&R Industrial Automation GmbH
+bvernoux	Benjamin Vernoux
 bytesatwork	bytesatwork AG
 calaosystems	CALAO Systems SAS
 calxeda	Calxeda

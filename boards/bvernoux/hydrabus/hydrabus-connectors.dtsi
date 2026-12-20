@@ -1,0 +1,59 @@
+/*
+ * SPDX-FileCopyrightText: Copyright (c) 2026 Benjamin DELPY
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+#include <zephyr/dt-bindings/gpio/hydrabus-header.h>
+
+/ {
+	/* Complete physical rows, including power contacts in the numbering. */
+	hydrabus_header: connector {
+		compatible = "bvernoux,hydrabus-header";
+		#gpio-cells = <2>;
+		gpio-map-mask = <0xffffffff 0>;
+		gpio-map-pass-thru = <0 0xffffffff>;
+		gpio-map = <HYDRABUS_J1(1) 0 &gpiob 0 0>,
+			   <HYDRABUS_J1(2) 0 &gpiob 11 0>,
+			   <HYDRABUS_J1(3) 0 &gpiob 1 0>,
+			   <HYDRABUS_J1(4) 0 &gpiob 10 0>,
+			   <HYDRABUS_J1(5) 0 &gpiob 2 0>, /* BOOT1: pull-down since rev1.2. */
+			   <HYDRABUS_J1(6) 0 &gpiob 9 0>,
+			   <HYDRABUS_J1(7) 0 &gpiob 3 0>, /* SWO/JTAG alternate function. */
+			   <HYDRABUS_J1(8) 0 &gpiob 8 0>,
+			   <HYDRABUS_J1(9) 0 &gpiob 4 0>, /* JTAG alternate function. */
+			   <HYDRABUS_J1(10) 0 &gpiob 7 0>,
+			   <HYDRABUS_J1(11) 0 &gpiob 5 0>,
+			   <HYDRABUS_J1(12) 0 &gpiob 6 0>,
+			   <HYDRABUS_J2(3) 0 &gpioa 0 0>, /* UBTN through JMP_UBTN. */
+			   <HYDRABUS_J2(4) 0 &gpioa 15 0>,
+			   <HYDRABUS_J2(5) 0 &gpioa 1 0>,
+			   <HYDRABUS_J2(7) 0 &gpioa 2 0>,
+			   <HYDRABUS_J2(8) 0 &gpiod 2 0>, /* SDIO CMD. */
+			   <HYDRABUS_J2(9) 0 &gpioa 3 0>,
+			   <HYDRABUS_J2(10) 0 &gpioa 12 0>, /* USB1 D+. */
+			   <HYDRABUS_J2(11) 0 &gpioa 4 0>, /* ULED through JMP_ULED; 3.3 V only. */
+			   <HYDRABUS_J2(12) 0 &gpioa 11 0>, /* USB1 D-. */
+			   <HYDRABUS_J2(13) 0 &gpioa 5 0>, /* 3.3 V only. */
+			   <HYDRABUS_J2(14) 0 &gpioa 10 0>,
+			   <HYDRABUS_J2(15) 0 &gpioa 6 0>,
+			   <HYDRABUS_J2(16) 0 &gpioa 9 0>,
+			   <HYDRABUS_J2(17) 0 &gpioa 7 0>,
+			   <HYDRABUS_J2(18) 0 &gpioa 8 0>,
+			   <HYDRABUS_J3(3) 0 &gpioc 0 0>,
+			   <HYDRABUS_J3(4) 0 &gpioc 15 0>, /* Optional LSE crystal. */
+			   <HYDRABUS_J3(5) 0 &gpioc 1 0>,
+			   <HYDRABUS_J3(6) 0 &gpioc 14 0>, /* Optional LSE crystal. */
+			   <HYDRABUS_J3(7) 0 &gpioc 2 0>,
+			   <HYDRABUS_J3(8) 0 &gpioc 13 0>,
+			   <HYDRABUS_J3(9) 0 &gpioc 3 0>,
+			   <HYDRABUS_J3(10) 0 &gpioc 12 0>, /* SDIO CLK. */
+			   <HYDRABUS_J3(11) 0 &gpioc 4 0>,
+			   <HYDRABUS_J3(12) 0 &gpioc 11 0>, /* SDIO D3. */
+			   <HYDRABUS_J3(13) 0 &gpioc 5 0>,
+			   <HYDRABUS_J3(14) 0 &gpioc 10 0>, /* SDIO D2. */
+			   <HYDRABUS_J3(15) 0 &gpioc 6 0>,
+			   <HYDRABUS_J3(16) 0 &gpioc 9 0>, /* SDIO D1. */
+			   <HYDRABUS_J3(17) 0 &gpioc 7 0>,
+			   <HYDRABUS_J3(18) 0 &gpioc 8 0>; /* SDIO D0. */
+	};
+};
