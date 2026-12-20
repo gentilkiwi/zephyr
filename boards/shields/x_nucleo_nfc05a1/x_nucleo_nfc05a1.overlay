@@ -1,0 +1,63 @@
+/*
+ * SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+#include <zephyr/dt-bindings/gpio/arduino-header-r3.h>
+
+/* UM2252 Rev 2, Figures 3 and 4. */
+/ {
+	/* Optional indicators; disabling this node does not remove their loads. */
+	x_nucleo_nfc05a1_leds: x-nucleo-nfc05a1-leds {
+		compatible = "gpio-leds";
+
+		led1_x_nucleo_nfc05a1: led-1 {
+			gpios = <&arduino_header ARDUINO_HEADER_R3_A1 GPIO_ACTIVE_HIGH>;
+			label = "NFC05A1 LED101";
+		};
+
+		led2_x_nucleo_nfc05a1: led-2 {
+			gpios = <&arduino_header ARDUINO_HEADER_R3_A2 GPIO_ACTIVE_HIGH>;
+			label = "NFC05A1 LED102";
+		};
+
+		led3_x_nucleo_nfc05a1: led-3 {
+			gpios = <&arduino_header ARDUINO_HEADER_R3_A3 GPIO_ACTIVE_HIGH>;
+			label = "NFC05A1 LED103";
+		};
+
+		led4_x_nucleo_nfc05a1: led-4 {
+			gpios = <&arduino_header ARDUINO_HEADER_R3_D5 GPIO_ACTIVE_HIGH>;
+			label = "NFC05A1 LED104";
+		};
+
+		led5_x_nucleo_nfc05a1: led-5 {
+			gpios = <&arduino_header ARDUINO_HEADER_R3_D4 GPIO_ACTIVE_HIGH>;
+			label = "NFC05A1 LED105";
+		};
+
+		led6_x_nucleo_nfc05a1: led-6 {
+			gpios = <&arduino_header ARDUINO_HEADER_R3_D7 GPIO_ACTIVE_HIGH>;
+			label = "NFC05A1 LED106";
+		};
+	};
+};
+
+&arduino_spi {
+	/* CS is active low; keep it high between transactions. */
+	cs-gpios = <&arduino_header ARDUINO_HEADER_R3_D10 GPIO_ACTIVE_LOW>;
+	status = "okay";
+
+	st25r3911b_x_nucleo_nfc05a1: nfc@0 {
+		compatible = "st,st25r3911b";
+		reg = <0>;
+		spi-max-frequency = <4000000>;
+		spi-cpha;
+		spi-cs-setup-delay-ns = <25>;
+		spi-cs-hold-delay-ns = <300>;
+		/* Optional for polling, but physically connected: host input only. */
+		irq-gpios = <&arduino_header ARDUINO_HEADER_R3_A0 GPIO_ACTIVE_HIGH>;
+		/* Y200: 27.12 MHz reference crystal, independent of the SPI clock. */
+		clock-frequency = <27120000>;
+	};
+};

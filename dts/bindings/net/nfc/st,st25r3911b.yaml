@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+description: |
+  STMicroelectronics ST25R3911B 13.56 MHz NFC transceiver on SPI.
+  Use SPI mode 1 (CPOL=0, CPHA=1), MSB first, with active-low chip select.
+  The device supports SPI clocks up to 6 MHz, subject to the supply
+  and timing conditions in its datasheet.
+
+compatible: "st,st25r3911b"
+
+include: spi-device.yaml
+
+properties:
+  irq-gpios:
+    type: phandle-array
+    description: |
+      Active-high interrupt output from the transceiver. Configure the host
+      GPIO as an input. Optional when software polls the interrupt registers
+      over SPI. Omitting this property does not disconnect a wired IRQ pin;
+      the host must not drive against the transceiver output.
+
+  clock-frequency:
+    type: int
+    required: true
+    enum: [13560000, 27120000]
+    description: |
+      Reference crystal frequency in Hz. The device supports 13.56 MHz or
+      27.12 MHz crystals; software must configure its oscillator accordingly.
+      This is separate from the SPI clock frequency.
