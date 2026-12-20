@@ -1,0 +1,5 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+config SHIELD_X_NUCLEO_NFC12A1
+	def_bool $(shields_list_contains,x_nucleo_nfc12a1)

@@ -1,0 +1,73 @@
+/*
+ * SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+#include <zephyr/dt-bindings/gpio/arduino-header-r3.h>
+
+/* UM3506 Rev 4, Figures 3 and 4. */
+/*
+ * Optional test connections: D14 -> TAD1 via ST2/R14, D15 -> TAD2 via ST1/R15.
+ * R14/R15 are NC on the schematic; verify fitting before reusing D14/D15.
+ * These are not I2C signals. Open ST2/ST1 to ensure electrical isolation.
+ * If connected, keep host inputs unless the chip test mode permits driving.
+ */
+/ {
+	/* Optional indicators; disabling this node does not remove their loads. */
+	x_nucleo_nfc12a1_leds: x-nucleo-nfc12a1-leds {
+		compatible = "gpio-leds";
+
+		led1_x_nucleo_nfc12a1: led-1 {
+			gpios = <&arduino_header ARDUINO_HEADER_R3_A1 GPIO_ACTIVE_HIGH>;
+			label = "NFC12A1 LED1";
+		};
+
+		led2_x_nucleo_nfc12a1: led-2 {
+			gpios = <&arduino_header ARDUINO_HEADER_R3_A2 GPIO_ACTIVE_HIGH>;
+			label = "NFC12A1 LED2";
+		};
+
+		led3_x_nucleo_nfc12a1: led-3 {
+			gpios = <&arduino_header ARDUINO_HEADER_R3_A3 GPIO_ACTIVE_HIGH>;
+			label = "NFC12A1 LED3";
+		};
+
+		led4_x_nucleo_nfc12a1: led-4 {
+			gpios = <&arduino_header ARDUINO_HEADER_R3_D7 GPIO_ACTIVE_HIGH>;
+			label = "NFC12A1 LED4";
+		};
+
+		led5_x_nucleo_nfc12a1: led-5 {
+			gpios = <&arduino_header ARDUINO_HEADER_R3_D6 GPIO_ACTIVE_HIGH>;
+			label = "NFC12A1 LED5";
+		};
+
+		led6_x_nucleo_nfc12a1: led-6 {
+			gpios = <&arduino_header ARDUINO_HEADER_R3_D5 GPIO_ACTIVE_HIGH>;
+			label = "NFC12A1 LED6";
+		};
+	};
+};
+
+&arduino_spi {
+	/* CS is active low; keep it high between transactions. */
+	cs-gpios = <&arduino_header ARDUINO_HEADER_R3_D10 GPIO_ACTIVE_LOW>;
+	status = "okay";
+
+	st25r300_x_nucleo_nfc12a1: nfc@0 {
+		compatible = "st,st25r300";
+		reg = <0>;
+		spi-max-frequency = <4000000>;
+		spi-cpha;
+		spi-cs-setup-delay-ns = <25>;
+		spi-cs-hold-delay-ns = <25>;
+		/* Optional for polling, but physically connected: host input only. */
+		irq-gpios = <&arduino_header ARDUINO_HEADER_R3_A0 GPIO_ACTIVE_HIGH>;
+		/*
+		 * Optional host reset: R17/C2 directly bias RESET low (330k/100nF).
+		 * R13 is 18k: allow the RC rise/fall time when pulsing D8.
+		 * X1 resets through R16 (1k). Open ST8 before reusing D8.
+		 */
+		reset-gpios = <&arduino_header ARDUINO_HEADER_R3_D8 GPIO_ACTIVE_HIGH>;
+	};
+};
