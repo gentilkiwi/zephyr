@@ -1,0 +1,66 @@
+/*
+ * SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+#include <zephyr/dt-bindings/gpio/arduino-header-r3.h>
+
+/* UM2615 Rev 3, Figures 3 and 4. */
+/*
+ * Optional I2C: ST2/ST4 are open; R205 selects SPI, R204 is not fitted.
+ * D14/D15 would share MISO/SDA and SCK/SCL after hardware modification.
+ * Open ST6/ST5 before driving those nets from the alternate host pins.
+ */
+/ {
+	/* Optional indicators; disabling this node does not remove their loads. */
+	x_nucleo_nfc06a1_leds: x-nucleo-nfc06a1-leds {
+		compatible = "gpio-leds";
+
+		led1_x_nucleo_nfc06a1: led-1 {
+			gpios = <&arduino_header ARDUINO_HEADER_R3_A1 GPIO_ACTIVE_HIGH>;
+			label = "NFC06A1 LED101";
+		};
+
+		led2_x_nucleo_nfc06a1: led-2 {
+			gpios = <&arduino_header ARDUINO_HEADER_R3_A2 GPIO_ACTIVE_HIGH>;
+			label = "NFC06A1 LED102";
+		};
+
+		led3_x_nucleo_nfc06a1: led-3 {
+			gpios = <&arduino_header ARDUINO_HEADER_R3_A3 GPIO_ACTIVE_HIGH>;
+			label = "NFC06A1 LED103";
+		};
+
+		led4_x_nucleo_nfc06a1: led-4 {
+			gpios = <&arduino_header ARDUINO_HEADER_R3_A4 GPIO_ACTIVE_HIGH>;
+			label = "NFC06A1 LED104";
+		};
+
+		led5_x_nucleo_nfc06a1: led-5 {
+			gpios = <&arduino_header ARDUINO_HEADER_R3_A5 GPIO_ACTIVE_HIGH>;
+			label = "NFC06A1 LED105";
+		};
+
+		led6_x_nucleo_nfc06a1: led-6 {
+			gpios = <&arduino_header ARDUINO_HEADER_R3_D7 GPIO_ACTIVE_HIGH>;
+			label = "NFC06A1 LED106";
+		};
+	};
+};
+
+&arduino_spi {
+	/* CS is active low; keep it high between transactions. */
+	cs-gpios = <&arduino_header ARDUINO_HEADER_R3_D10 GPIO_ACTIVE_LOW>;
+	status = "okay";
+
+	st25r3916_x_nucleo_nfc06a1: nfc@0 {
+		compatible = "st,st25r3916";
+		reg = <0>;
+		spi-max-frequency = <4000000>;
+		spi-cpha;
+		spi-cs-setup-delay-ns = <25>;
+		spi-cs-hold-delay-ns = <25>;
+		/* Optional for polling, but physically connected: host input only. */
+		irq-gpios = <&arduino_header ARDUINO_HEADER_R3_A0 GPIO_ACTIVE_HIGH>;
+	};
+};
