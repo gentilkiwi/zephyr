@@ -1,0 +1,23 @@
+/*
+ * SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+#include <zephyr/dt-bindings/gpio/gpio.h>
+
+/* H2: CLK 1, MISO 3, MOSI 2; host supplies the SPI pin configuration. */
+&gentilkiwi_kpn512_spi {
+	cs-gpios = <&gentilkiwi_kpn512_header 0x24 GPIO_ACTIVE_LOW>;
+	status = "okay";
+
+	gentilkiwi_kpn512: nfc@0 {
+		compatible = "nxp,pn512";
+		reg = <0>;
+		/* Reduce this limit if required by the host or wiring. */
+		spi-max-frequency = <10000000>;
+		irq-gpios = <&gentilkiwi_kpn512_header 0x25 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+		/* H1.3: R45 pulls high; assert low, release to high impedance. */
+		reset-gpios = <&gentilkiwi_kpn512_header 0x13 (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>;
+		/* Optional host wiring: H1.4 SIGIN, H1.5 SIGOUT, H2.6 AUX1, H2.7 AUX2. */
+	};
+};

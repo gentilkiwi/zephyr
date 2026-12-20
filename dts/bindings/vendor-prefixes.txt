@@ -300,6 +300,7 @@ gef	GE Fanuc Intelligent Platforms Embedded Systems, Inc.
 gefanuc	GE Fanuc Intelligent Platforms Embedded Systems, Inc.
 gemei	Gemei Digital Technology Co., Ltd.
 geniatech	Geniatech, Inc.
+gentilkiwi	gentilkiwi (Benjamin DELPY)
 giantec	Giantec Semiconductor, Inc.
 giantplus	Giantplus Technology Co., Ltd.
 globalscale	Globalscale Technologies, Inc.

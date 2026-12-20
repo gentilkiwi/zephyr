@@ -1,0 +1,46 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+description: NXP PN512 NFC frontend on SPI
+
+compatible: "nxp,pn512"
+
+include: spi-device.yaml
+
+properties:
+  irq-gpios:
+    type: phandle-array
+    description: |
+      Host input from IRQ; polarity must match the frontend configuration.
+      Omit if unwired and poll instead. A wired pin remains an input even
+      when polling. Open-drain IRQ needs a pull-up.
+
+  reset-gpios:
+    type: phandle-array
+    description: |
+      Active-low NRSTPD reset and hard power-down input. Omit if unwired;
+      an external pull-up can release reset. Preserve board-specific
+      electrical flags, including open-drain control.
+
+  nxp,sigin-gpios:
+    type: phandle-array
+    description: |
+      Optional host output to SIGIN. Drive only after configuring the
+      frontend's serial signal interface.
+
+  nxp,sigout-gpios:
+    type: phandle-array
+    description: |
+      Optional host input from SIGOUT serial data output. Never drive it.
+
+  nxp,aux1-gpios:
+    type: phandle-array
+    description: |
+      Optional host input from AUX1 digital test output; do not drive or
+      enable pulls. For analog use, omit this property and use an analog input.
+
+  nxp,aux2-gpios:
+    type: phandle-array
+    description: |
+      Optional host input from AUX2 digital test output; do not drive or
+      enable pulls. For analog use, omit this property and use an analog input.

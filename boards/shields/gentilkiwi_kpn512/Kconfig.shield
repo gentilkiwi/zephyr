@@ -1,0 +1,5 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+config SHIELD_GENTILKIWI_KPN512
+	def_bool $(shields_list_contains,gentilkiwi_kpn512)

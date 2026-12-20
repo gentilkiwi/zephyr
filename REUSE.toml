@@ -133,6 +133,14 @@ Zephyr-Origin = "https://gcc.gnu.org/"
 Zephyr-Kconfig-Condition = "CONFIG_COVERAGE_GCOV"
 
 [[annotations]]
+path = "boards/shields/gentilkiwi_kpn512/doc/images/gentilkiwi_kpn512.webp"
+SPDX-License-Identifier = "CC-BY-4.0"
+SPDX-FileCopyrightText = "2026 Benjamin DELPY (gentilkiwi)"
+SPDX-FileComment = "PCB illustration used only in shield documentation; never linked into firmware."
+Zephyr-Description = "gentilkiwi kPN512 PCB Illustration"
+Zephyr-Origin = "https://oshwlab.com/gentilkiwi/kpn512_board"
+
+[[annotations]]
 path = [
     "lib/utils/getopt/README",
     "lib/utils/getopt/getopt.c",

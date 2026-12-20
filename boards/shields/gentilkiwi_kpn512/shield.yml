@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+shields:
+  - name: gentilkiwi_kpn512
+    full_name: gentilkiwi kPN512
+    vendor: gentilkiwi

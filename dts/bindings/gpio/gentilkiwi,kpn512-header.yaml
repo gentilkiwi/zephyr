@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+description: |
+  gentilkiwi kPN512 V1.0 headers H1 (5 pins) and H2 (7 pins).
+
+  GPIO IDs encode header/pin: 0x13 is H1.3. Pin order:
+    H1: 1 GND, 2 +3.3V, 3 NRSTPD, 4 SIGIN, 5 SIGOUT
+    H2: 1 CLK, 2 MOSI, 3 MISO, 4 CS, 5 IRQ, 6 AUX1, 7 AUX2
+  Pin 1 has a square pad. Headers fit on either side without renumbering.
+
+  The host supplies gentilkiwi_kpn512_spi on H2.1 CLK (U1.29), H2.3 MISO
+  (U1.31) and H2.2 MOSI (U1.30). H2.4 CS connects to U1.24 ALE/NSS.
+  H1.3 NRSTPD connects to U1.6 and R45 (10 kohm to 3.3 V): assert low
+  using open drain, then release to high impedance. H2.5 IRQ (U1.23)
+  is a host input; an open-drain IRQ configuration needs a pull-up.
+
+  Optional signals: H1.4 SIGIN (U1.7) is a module input; H1.5 SIGOUT
+  (U1.8), H2.6 AUX1 (U1.19) and H2.7 AUX2 (U1.20) are outputs. Keep
+  host inputs without pulls. AUX can be analog; R25/R26 are unfitted
+  1 kohm AUX-to-ground footprints in the reference BOM.
+  Power and ground must not be mapped as GPIOs.
+
+compatible: "gentilkiwi,kpn512-header"
+
+include: [gpio-nexus.yaml, base.yaml]
