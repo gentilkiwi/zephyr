@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+description: |
+  STMicroelectronics ST25R95 13.56 MHz NFC transceiver connected over SPI.
+  The device supports SPI modes 0 and 3, up to 2 MHz, with an active-low
+  chip select. SSI_0 must be high and SSI_1 low when the interface is
+  sampled during wake-up from power-on reset or Hibernate.
+
+compatible: "st,st25r95"
+
+include: spi-device.yaml
+
+properties:
+  irq-gpios:
+    type: phandle-array
+    description: |
+      Connection to IRQ_OUT, the active-low data-ready interrupt output.
+      The signal remains low until the host reads the response.
+      Omit this property when the host polls for responses over SPI.
+      A wired IRQ_OUT must still be a host input; omitting the property
+      does not disconnect the transceiver output.
+
+  wakeup-gpios:
+    type: phandle-array
+    required: true
+    description: |
+      Connection to IRQ_IN, the active-low wake-up input. A low pulse of
+      at least 10 microseconds wakes the device. Software must also respect
+      the initial wake-up delay and oscillator startup time in the datasheet.
+
+  st,ssi0-gpios:
+    type: phandle-array
+    description: |
+      Optional host GPIO connected to SSI_0. Use non-inverted polarity and
+      drive this signal high before waking the device to select SPI.
+      Omit this property when SSI_0 is strapped high. SSI_1 must be strapped
+      low for SPI operation.
+      If a pull-up selects SPI, the host may leave SSI_0 high impedance.
+      Driving it low changes the selected interface at the next wake-up.

@@ -1,0 +1,51 @@
+/*
+ * SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+#include <zephyr/dt-bindings/gpio/arduino-header-r3.h>
+
+/ {
+	/* Optional indicators; disabling the node does not disconnect the LEDs. */
+	x_nucleo_nfc03a1_leds: x-nucleo-nfc03a1-leds {
+		compatible = "gpio-leds";
+
+		led1_x_nucleo_nfc03a1: led-1 {
+			gpios = <&arduino_header ARDUINO_HEADER_R3_D7 GPIO_ACTIVE_HIGH>;
+			label = "NFC03A1 LED1";
+		};
+
+		led2_x_nucleo_nfc03a1: led-2 {
+			gpios = <&arduino_header ARDUINO_HEADER_R3_D6 GPIO_ACTIVE_HIGH>;
+			label = "NFC03A1 LED2";
+		};
+
+		led3_x_nucleo_nfc03a1: led-3 {
+			gpios = <&arduino_header ARDUINO_HEADER_R3_D5 GPIO_ACTIVE_HIGH>;
+			label = "NFC03A1 LED3";
+		};
+
+		led4_x_nucleo_nfc03a1: led-4 {
+			gpios = <&arduino_header ARDUINO_HEADER_R3_D4 GPIO_ACTIVE_HIGH>;
+			label = "NFC03A1 LED4";
+		};
+	};
+};
+
+&arduino_spi {
+	/* CS is active low; keep it high between transactions. */
+	cs-gpios = <&arduino_header ARDUINO_HEADER_R3_D10 GPIO_ACTIVE_LOW>;
+	status = "okay";
+
+	st25r95_x_nucleo_nfc03a1: nfc@0 {
+		compatible = "st,st25r95";
+		reg = <0>;
+		spi-max-frequency = <2000000>;
+		/* Optional when polling; D2 remains a chip output: host input only. */
+		irq-gpios = <&arduino_header ARDUINO_HEADER_R3_D2 GPIO_ACTIVE_LOW>;
+		/* Required wake-up pulse; R12 pulls D8 high when the host releases it. */
+		wakeup-gpios = <&arduino_header ARDUINO_HEADER_R3_D8 GPIO_ACTIVE_LOW>;
+		/* SSI_0: keep high or high impedance for SPI; R10 provides the pull-up. */
+		st,ssi0-gpios = <&arduino_header ARDUINO_HEADER_R3_D9 GPIO_ACTIVE_HIGH>;
+	};
+};
