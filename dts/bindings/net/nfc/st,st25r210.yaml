@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+description: |
+  STMicroelectronics ST25R210 13.56 MHz NFC transceiver on SPI.
+  Use SPI mode 1 (CPOL=0, CPHA=1), MSB first, with active-low chip select.
+  The device supports SPI clocks up to 10 MHz, subject to the supply
+  and timing conditions in its datasheet.
+
+compatible: "st,st25r210"
+
+include: spi-device.yaml
+
+properties:
+  irq-gpios:
+    type: phandle-array
+    description: |
+      Active-high interrupt output from the transceiver. Configure the host
+      GPIO as an input. Optional when software polls the interrupt registers
+      over SPI. Omitting this property does not disconnect a wired IRQ pin;
+      the host must not drive against the transceiver output.
+
+  reset-gpios:
+    type: phandle-array
+    description: |
+      Active-high reset input. Keep it low during normal operation.
+      Host control is needed unless external hardware supplies a defined
+      inactive level; only in that case may this property be omitted.
+      Do not leave RESET floating or drive it against a fixed ground strap.
+      Reset timing applies at the chip pin, including any external RC delay.
+      Observe the datasheet boot delay after reset release before SPI access.
