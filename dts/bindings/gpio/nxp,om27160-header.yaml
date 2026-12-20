@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+description: |
+  NXP OM27160 NFC module connectors, shared by PN7160 and PN7161 assemblies.
+
+  A1 uses I2C; B1 uses SPI. PN7161 adds Apple ECP without changing the wiring.
+
+  GPIO IDs encode connector/pin: 0x33 is J3.3. Signal positions:
+    0x21 J2.1 SDA (A1 only)   0x22 J2.2 SCL (A1 only)
+    0x33 J3.3 IRQ            0x34 J3.4 VEN   0x35 J3.5 DWL_REQ
+    0x41 J4.1 MOSI (B1 only) 0x42 J4.2 MISO (B1 only)
+    0x43 J4.3 CS (B1 only)   0x44 J4.4 SCK (B1 only)
+
+  The host provides nxp_om27160_i2c on J2 or nxp_om27160_spi on J4.
+  IRQ is an active-high host input; never drive it. VEN requires host
+  control: high enables, low resets/powers down. Optional DWL_REQ selects
+  firmware download when high; R9 (10 kohm) holds it low if unwired.
+
+  J1.1 supplies VDD(PAD), J1.2 supplies VBAT/VDD(UP), and J3.2 is GND.
+  Do not map power pins as GPIOs. J3.1/J3.6 and J4.5/J4.6 are unconnected.
+  The fitted chip and resistors determine the bus; leave the other header
+  disconnected.
+
+compatible: "nxp,om27160-header"
+
+include: [gpio-nexus.yaml, base.yaml]

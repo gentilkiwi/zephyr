@@ -1,0 +1,22 @@
+/*
+ * SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+#include <zephyr/dt-bindings/gpio/gpio.h>
+
+/* J4: SCK 4, MISO 2, MOSI 1; supplied by the host SPI pin configuration. */
+&nxp_om27160_spi {
+	cs-gpios = <&nxp_om27160_header 0x43 GPIO_ACTIVE_LOW>;
+	status = "okay";
+
+	nxp_om27160: nfc@0 {
+		reg = <0>;
+		/* Reduce this limit if required by the host or wiring. */
+		spi-max-frequency = <7000000>;
+		spi-cs-setup-delay-ns = <142>;
+		spi-cs-hold-delay-ns = <37>;
+	};
+};
+
+#include "nxp_om27160.dtsi"

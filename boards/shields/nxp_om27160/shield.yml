@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+shields:
+  - name: nxp_om27160_i2c
+    full_name: NXP OM27160 (I2C)
+    vendor: nxp
+
+  - name: nxp_om27160_spi
+    full_name: NXP OM27160 (SPI)
+    vendor: nxp

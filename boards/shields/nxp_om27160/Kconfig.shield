@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+config SHIELD_NXP_OM27160_I2C
+	def_bool $(shields_list_contains,nxp_om27160_i2c)
+
+config SHIELD_NXP_OM27160_SPI
+	def_bool $(shields_list_contains,nxp_om27160_spi)

@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+description: NXP PN7161 NFC controller on I2C
+
+compatible: "nxp,pn7161"
+
+include: [i2c-device.yaml, "nxp,pn716x-common.yaml"]

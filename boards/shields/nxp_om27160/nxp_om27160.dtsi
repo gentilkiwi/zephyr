@@ -1,0 +1,14 @@
+/*
+ * SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+#include <zephyr/dt-bindings/gpio/gpio.h>
+
+&nxp_om27160 {
+	/* UM11496 fits PN7161, which extends PN7160 with Apple ECP. */
+	compatible = "nxp,pn7161", "nxp,pn7160";
+	irq-gpios = <&nxp_om27160_header 0x33 GPIO_ACTIVE_HIGH>;
+	enable-gpios = <&nxp_om27160_header 0x34 GPIO_ACTIVE_HIGH>;
+	/* J3.5 DWL_REQ is optional: R9 holds it low when left unwired. */
+};

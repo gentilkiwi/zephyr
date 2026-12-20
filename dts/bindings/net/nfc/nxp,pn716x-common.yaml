@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+description: Common properties of NXP PN7160 and PN7161 NFC controllers
+
+include: base.yaml
+
+properties:
+  irq-gpios:
+    type: phandle-array
+    required: true
+    description: |
+      Host input from the active-high data-ready IRQ. Never drive it,
+      including when interrupt handling is disabled.
+
+  enable-gpios:
+    type: phandle-array
+    required: true
+    description: |
+      Active-high VEN enable; low resets/powers down. Assert only after
+      the supply rails meet the datasheet's power-up requirements.
+
+  firmware-gpios:
+    type: phandle-array
+    description: |
+      Optional active-high DWL_REQ firmware-download input. Keep low for
+      normal operation; omit if held low externally and download is unused.

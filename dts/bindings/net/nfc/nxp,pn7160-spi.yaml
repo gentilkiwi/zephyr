@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+description: NXP PN7160 NFC controller on SPI
+
+compatible: "nxp,pn7160"
+
+include: [spi-device.yaml, "nxp,pn716x-common.yaml"]
