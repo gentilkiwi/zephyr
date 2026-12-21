@@ -1,0 +1,99 @@
+/*
+ * SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+#include <zephyr/dt-bindings/gpio/hydrabus-header.h>
+#include <zephyr/dt-bindings/input/input-event-codes.h>
+
+/ {
+	leds_hydranfc_v1: leds-hydranfc-v1 {
+		compatible = "gpio-leds";
+		/* Optional LEDs; their loads remain connected when disabled. */
+
+		d2_hydranfc_v1: d2 {
+			gpios = <&hydrabus_header HYDRABUS_J1(1) GPIO_ACTIVE_HIGH>;
+			label = "D2";
+		};
+
+		d3_hydranfc_v1: d3 {
+			gpios = <&hydrabus_header HYDRABUS_J1(7) GPIO_ACTIVE_HIGH>;
+			label = "D3";
+		};
+
+		d4_hydranfc_v1: d4 {
+			gpios = <&hydrabus_header HYDRABUS_J1(9) GPIO_ACTIVE_HIGH>;
+			label = "D4";
+		};
+
+		d5_hydranfc_v1: d5 {
+			gpios = <&hydrabus_header HYDRABUS_J1(11) GPIO_ACTIVE_HIGH>;
+			label = "D5";
+		};
+	};
+
+	keys_hydranfc_v1: keys-hydranfc-v1 {
+		compatible = "gpio-keys";
+		/* External pull-downs; no internal pulls. */
+
+		k1_hydranfc_v1: k1 {
+			gpios = <&hydrabus_header HYDRABUS_J1(10) GPIO_ACTIVE_HIGH>;
+			label = "K1";
+			zephyr,code = <INPUT_KEY_1>;
+		};
+
+		k2_hydranfc_v1: k2 {
+			gpios = <&hydrabus_header HYDRABUS_J1(12) GPIO_ACTIVE_HIGH>;
+			label = "K2";
+			zephyr,code = <INPUT_KEY_2>;
+		};
+
+		k3_hydranfc_v1: k3 {
+			gpios = <&hydrabus_header HYDRABUS_J1(8) GPIO_ACTIVE_HIGH>;
+			label = "K3";
+			zephyr,code = <INPUT_KEY_3>;
+		};
+
+		k4_hydranfc_v1: k4 {
+			gpios = <&hydrabus_header HYDRABUS_J1(6) GPIO_ACTIVE_HIGH>;
+			label = "K4";
+			zephyr,code = <INPUT_KEY_4>;
+		};
+	};
+};
+
+&hydrabus_spi {
+	cs-gpios = <&hydrabus_header HYDRABUS_J3(5) GPIO_ACTIVE_LOW>;
+	status = "okay";
+
+	trf7970a_hydranfc_v1: nfc@0 {
+		compatible = "ti,trf7970a";
+		reg = <0>;
+		/* TI limit below 30 pF; reduce for the host or wiring. */
+		spi-max-frequency = <10000000>;
+		spi-cpha;
+		spi-cs-setup-delay-ns = <200>;
+		spi-cs-hold-delay-ns = <200>;
+		clock-frequency = <13560000>;
+		/* IRQ output: host input only. */
+		irq-gpios = <&hydrabus_header HYDRABUS_J2(5) GPIO_ACTIVE_HIGH>;
+		ti,enable-gpios = <&hydrabus_header HYDRABUS_J1(2) GPIO_ACTIVE_HIGH>;
+
+		/* Before EN rises: I/O_0/1/2 = 0/1/1; EN2 is grounded. */
+		ti,io0-gpios = <&hydrabus_header HYDRABUS_J2(9) GPIO_ACTIVE_HIGH>;
+		ti,io1-gpios = <&hydrabus_header HYDRABUS_J2(7) GPIO_ACTIVE_HIGH>;
+		ti,io2-gpios = <&hydrabus_header HYDRABUS_J3(3) GPIO_ACTIVE_HIGH>;
+
+		/* SPI2 pads: SCK, MISO, MOSI. */
+		ti,data-clk-gpios = <&hydrabus_header HYDRABUS_J1(4) GPIO_ACTIVE_HIGH>;
+		ti,io6-gpios = <&hydrabus_header HYDRABUS_J3(7) GPIO_ACTIVE_HIGH>;
+		ti,io7-gpios = <&hydrabus_header HYDRABUS_J3(9) GPIO_ACTIVE_HIGH>;
+
+		/* Optional direct-mode wiring; the application configures pin muxes. */
+		ti,io3-gpios = <&hydrabus_header HYDRABUS_J3(13) GPIO_ACTIVE_HIGH>;
+		ti,io5-gpios = <&hydrabus_header HYDRABUS_J3(11) GPIO_ACTIVE_HIGH>;
+		ti,mod-gpios = <&hydrabus_header HYDRABUS_J2(17) GPIO_ACTIVE_HIGH>;
+		ti,ask-ook-gpios = <&hydrabus_header HYDRABUS_J1(3) GPIO_ACTIVE_HIGH>;
+		ti,sys-clk-gpios = <&hydrabus_header HYDRABUS_J2(13) GPIO_ACTIVE_HIGH>;
+	};
+};

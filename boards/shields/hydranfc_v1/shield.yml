@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+shields:
+  - name: hydranfc_v1
+    full_name: HydraNFC v1
+    vendor: bvernoux
+    supported_features:
+      - input
+      - led
