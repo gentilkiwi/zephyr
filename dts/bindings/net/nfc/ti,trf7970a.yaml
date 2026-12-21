@@ -1,0 +1,97 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+description: |
+  Texas Instruments TRF7970A 13.56 MHz RFID/NFC transceiver.
+  Use SPI mode 1 with active-low chip select. Enable and clock properties
+  follow Linux; irq-gpios supports Zephyr GPIO nexus connectors.
+
+  Optional signal GPIOs describe wiring, not mode or pin mux configuration.
+  Use non-inverted polarity and keep transceiver outputs as host inputs.
+  Release host outputs before changing a shared pin to a transceiver output.
+  DATA_CLK, I/O_6 and I/O_7 must match the SPI controller's SCK, MISO and MOSI.
+  Chip pin numbers below refer to the RHB package.
+
+compatible: "ti,trf7970a"
+
+include: spi-device.yaml
+
+properties:
+  irq-gpios:
+    type: phandle-array
+    required: true
+    description: Active-high IRQ output, asserted until interrupt status is read.
+
+  ti,data-clk-gpios:
+    type: phandle-array
+    description: DATA_CLK (26), SPI clock input (SCK).
+
+  ti,enable-gpios:
+    type: phandle-array
+    required: true
+    description: Active-high EN input, optionally followed by EN2. Omit EN2 when tied low.
+
+  ti,io2-gpios:
+    type: phandle-array
+    description: |
+      I/O_2 (19), active-high SDM transmit enable. Hold high when EN rises
+      to select SPI; respect external straps and pull-ups. Set I/O_2 and
+      I/O_3 low before enabling SDM.
+
+  ti,io3-gpios:
+    type: phandle-array
+    description: I/O_3 (20), SDM transmit-data input, timed to the I/O_5 bit clock.
+
+  ti,io5-gpios:
+    type: phandle-array
+    description: |
+      I/O_5 (22), SDM transmit/DM1 receive bit-clock output. Software selects
+      edge detection and timing. This is separate from DATA_CLK and SYS_CLK.
+
+  ti,io6-gpios:
+    type: phandle-array
+    description: |
+      I/O_6 (23), SPI MISO output, also DM1 receive data or DM0 demodulated
+      samples. Coordinate GPIO access with the SPI controller when switching modes.
+
+  ti,io7-gpios:
+    type: phandle-array
+    description: I/O_7 (24), SPI MOSI input.
+
+  ti,io0-gpios:
+    type: phandle-array
+    description: |
+      I/O_0 (17). Hold low before EN rises for SPI with slave select.
+      Omit when strapped.
+
+  ti,io1-gpios:
+    type: phandle-array
+    description: |
+      I/O_1 (18). Hold high before EN rises for SPI with slave select.
+      Omit when strapped.
+
+  ti,mod-gpios:
+    type: phandle-array
+    description: MOD (14), direct-mode modulation input or digital receiver output.
+
+  ti,ask-ook-gpios:
+    type: phandle-array
+    description: |
+      ASK/OOK (12), modulation selection input (0 = ASK, 1 = OOK) or
+      receiver output. This GPIO reference does not configure analog input.
+
+  ti,sys-clk-gpios:
+    type: phandle-array
+    description: |
+      SYS_CLK (27), optional clock output. Keep the host pin as an input;
+      this property does not enable a peripheral clock input.
+
+  clock-frequency:
+    type: int
+    required: true
+    enum: [13560000, 27120000]
+    description: Frequency in Hz of the crystal or external oscillator.
+
+  vdd-io-supply:
+    type: phandle
+    description: Regulator supplying the VDD_I/O digital interface supply.

@@ -1,0 +1,142 @@
+/*
+ * SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+#include <zephyr/dt-bindings/gpio/hydrabus-header.h>
+#include <zephyr/dt-bindings/input/input-event-codes.h>
+
+/* V0.1: use HydraBus numbering; the shield's CAD swaps odd/even pins. */
+/ {
+	leds_gentilkiwi_st25tb_kameleon: leds-gentilkiwi-st25tb-kameleon {
+		compatible = "gpio-leds";
+		/* Optional LEDs; their loads remain connected when disabled. */
+
+		led0_gentilkiwi_st25tb_kameleon: led0 {
+			gpios = <&hydrabus_header HYDRABUS_J3(15) GPIO_ACTIVE_HIGH>;
+			label = "LED0";
+		};
+
+		led1_gentilkiwi_st25tb_kameleon: led1 {
+			gpios = <&hydrabus_header HYDRABUS_J3(8) GPIO_ACTIVE_HIGH>;
+			label = "LED1";
+		};
+
+		led2_gentilkiwi_st25tb_kameleon: led2 {
+			gpios = <&hydrabus_header HYDRABUS_J1(1) GPIO_ACTIVE_HIGH>;
+			label = "LED2";
+		};
+
+		led3_gentilkiwi_st25tb_kameleon: led3 {
+			gpios = <&hydrabus_header HYDRABUS_J1(6) GPIO_ACTIVE_HIGH>;
+			label = "LED3";
+		};
+
+		led4_gentilkiwi_st25tb_kameleon: led4 {
+			gpios = <&hydrabus_header HYDRABUS_J1(5) GPIO_ACTIVE_HIGH>;
+			label = "LED4";
+		};
+
+		led5_gentilkiwi_st25tb_kameleon: led5 {
+			gpios = <&hydrabus_header HYDRABUS_J1(8) GPIO_ACTIVE_HIGH>;
+			label = "LED5";
+		};
+
+		led6_gentilkiwi_st25tb_kameleon: led6 {
+			gpios = <&hydrabus_header HYDRABUS_J2(4) GPIO_ACTIVE_HIGH>;
+			label = "LED6";
+		};
+
+		led7_gentilkiwi_st25tb_kameleon: led7 {
+			gpios = <&hydrabus_header HYDRABUS_J2(14) GPIO_ACTIVE_HIGH>;
+			label = "LED7";
+		};
+
+		led8_gentilkiwi_st25tb_kameleon: led8 {
+			gpios = <&hydrabus_header HYDRABUS_J1(9) GPIO_ACTIVE_HIGH>;
+			label = "LED8";
+		};
+
+		led9_gentilkiwi_st25tb_kameleon: led9 {
+			gpios = <&hydrabus_header HYDRABUS_J1(11) GPIO_ACTIVE_HIGH>;
+			label = "LED9";
+		};
+
+		led10_gentilkiwi_st25tb_kameleon: led10 {
+			gpios = <&hydrabus_header HYDRABUS_J1(12) GPIO_ACTIVE_HIGH>;
+			label = "LED10";
+		};
+
+		led11_gentilkiwi_st25tb_kameleon: led11 {
+			gpios = <&hydrabus_header HYDRABUS_J1(7) GPIO_ACTIVE_HIGH>;
+			label = "LED11";
+		};
+
+		led12_gentilkiwi_st25tb_kameleon: led12 {
+			gpios = <&hydrabus_header HYDRABUS_J3(17) GPIO_ACTIVE_HIGH>;
+			label = "LED12";
+		};
+
+		led13_gentilkiwi_st25tb_kameleon: led13 {
+			gpios = <&hydrabus_header HYDRABUS_J2(18) GPIO_ACTIVE_HIGH>;
+			label = "LED13";
+		};
+
+		led14_gentilkiwi_st25tb_kameleon: led14 {
+			gpios = <&hydrabus_header HYDRABUS_J2(16) GPIO_ACTIVE_HIGH>;
+			label = "LED14";
+		};
+
+		led15_gentilkiwi_st25tb_kameleon: led15 {
+			gpios = <&hydrabus_header HYDRABUS_J2(15) GPIO_ACTIVE_HIGH>;
+			label = "LED15";
+		};
+	};
+
+	keys_gentilkiwi_st25tb_kameleon: keys-gentilkiwi-st25tb-kameleon {
+		compatible = "gpio-keys";
+		/* External pull-downs; no internal pulls. */
+
+		k1_gentilkiwi_st25tb_kameleon: k1 {
+			gpios = <&hydrabus_header HYDRABUS_J1(10) GPIO_ACTIVE_HIGH>;
+			label = "K1";
+			zephyr,code = <INPUT_KEY_1>;
+		};
+	};
+};
+
+&hydrabus_spi {
+	cs-gpios = <&hydrabus_header HYDRABUS_J3(5) GPIO_ACTIVE_LOW>;
+	status = "okay";
+
+	trf7970a_gentilkiwi_st25tb_kameleon: nfc@0 {
+		compatible = "ti,trf7970a";
+		reg = <0>;
+		/* TI limit below 30 pF; reduce for the host or wiring. */
+		spi-max-frequency = <10000000>;
+		spi-cpha;
+		spi-cs-setup-delay-ns = <200>;
+		spi-cs-hold-delay-ns = <200>;
+		clock-frequency = <13560000>;
+		/* IRQ output: host input only. */
+		irq-gpios = <&hydrabus_header HYDRABUS_J2(5) GPIO_ACTIVE_HIGH>;
+		ti,enable-gpios = <&hydrabus_header HYDRABUS_J1(2) GPIO_ACTIVE_HIGH>;
+
+		/* Before EN rises: I/O_0/1/2 = 0/1/1; EN2 is grounded. */
+		ti,io0-gpios = <&hydrabus_header HYDRABUS_J2(9) GPIO_ACTIVE_HIGH>;
+		ti,io1-gpios = <&hydrabus_header HYDRABUS_J2(7) GPIO_ACTIVE_HIGH>;
+		ti,io2-gpios = <&hydrabus_header HYDRABUS_J3(3) GPIO_ACTIVE_HIGH>;
+
+		/* SPI2 pads: SCK, MISO, MOSI. */
+		ti,data-clk-gpios = <&hydrabus_header HYDRABUS_J1(4) GPIO_ACTIVE_HIGH>;
+		ti,io6-gpios = <&hydrabus_header HYDRABUS_J3(7) GPIO_ACTIVE_HIGH>;
+		ti,io7-gpios = <&hydrabus_header HYDRABUS_J3(9) GPIO_ACTIVE_HIGH>;
+
+		/* Optional direct-mode wiring; the application configures pin muxes. */
+		ti,io3-gpios = <&hydrabus_header HYDRABUS_J3(13) GPIO_ACTIVE_HIGH>;
+		ti,io5-gpios = <&hydrabus_header HYDRABUS_J3(11) GPIO_ACTIVE_HIGH>;
+		ti,mod-gpios = <&hydrabus_header HYDRABUS_J2(17) GPIO_ACTIVE_HIGH>;
+		ti,ask-ook-gpios = <&hydrabus_header HYDRABUS_J1(3) GPIO_ACTIVE_HIGH>;
+		ti,sys-clk-gpios = <&hydrabus_header HYDRABUS_J2(13) GPIO_ACTIVE_HIGH>;
+	};
+};

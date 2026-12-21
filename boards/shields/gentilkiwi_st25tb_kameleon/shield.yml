@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+shields:
+  - name: gentilkiwi_st25tb_kameleon
+    full_name: gentilkiwi ST25TB kameleon for HydraBus
+    vendor: gentilkiwi
+    supported_features:
+      - input
+      - led
