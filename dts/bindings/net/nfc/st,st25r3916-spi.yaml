@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+description: |
+  STMicroelectronics ST25R3916 13.56 MHz NFC transceiver.
+  SPI mode 1 (CPOL=0, CPHA=1), MSB first, active-low chip select; up to
+  10 MHz subject to the datasheet supply and timing conditions.
+
+compatible: "st,st25r3916"
+
+include: spi-device.yaml
+
+properties:
+  irq-gpios:
+    type: phandle-array
+    description: |
+      Active-high interrupt output. Optional for polling; keep a connected
+      host pin as an input even when this property is omitted.

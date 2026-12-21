@@ -1,0 +1,73 @@
+/*
+ * SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+#include <zephyr/dt-bindings/gpio/hydrabus-header.h>
+#include <zephyr/dt-bindings/input/input-event-codes.h>
+
+/ {
+	leds_hydranfc_v2: leds-hydranfc-v2 {
+		compatible = "gpio-leds";
+		/* Optional LEDs; their loads remain connected when disabled. */
+
+		d1_hydranfc_v2: d1 {
+			gpios = <&hydrabus_header HYDRABUS_J1(1) GPIO_ACTIVE_HIGH>;
+			label = "D1";
+		};
+
+		d2_hydranfc_v2: d2 {
+			gpios = <&hydrabus_header HYDRABUS_J1(7) GPIO_ACTIVE_HIGH>;
+			label = "D2";
+		};
+
+		d3_hydranfc_v2: d3 {
+			gpios = <&hydrabus_header HYDRABUS_J1(9) GPIO_ACTIVE_HIGH>;
+			label = "D3";
+		};
+
+		d4_hydranfc_v2: d4 {
+			gpios = <&hydrabus_header HYDRABUS_J1(11) GPIO_ACTIVE_HIGH>;
+			label = "D4";
+		};
+	};
+
+	keys_hydranfc_v2: keys-hydranfc-v2 {
+		compatible = "gpio-keys";
+		/* Follow HydraFW: inputs without internal pulls. */
+
+		k1_hydranfc_v2: k1 {
+			gpios = <&hydrabus_header HYDRABUS_J1(8) GPIO_ACTIVE_HIGH>;
+			label = "K1";
+			zephyr,code = <INPUT_KEY_1>;
+		};
+
+		k2_hydranfc_v2: k2 {
+			gpios = <&hydrabus_header HYDRABUS_J1(6) GPIO_ACTIVE_HIGH>;
+			label = "K2";
+			zephyr,code = <INPUT_KEY_2>;
+		};
+	};
+};
+
+/*
+ * PA5/J2.13 receives MCU_CLK. PA6/J2.15 shares MOSI with PC3.
+ * Keep PA6 input for SPI2; release PC3 before transparent TX through PA6.
+ * Keep PA7/J2.17 as an input.
+ */
+&hydrabus_spi {
+	cs-gpios = <&hydrabus_header HYDRABUS_J3(5) GPIO_ACTIVE_LOW>;
+	status = "okay";
+
+	st25r3916_hydranfc_v2: nfc@0 {
+		compatible = "st,st25r3916";
+		reg = <0>;
+		/* Datasheet limit; reduce for the host or wiring. */
+		spi-max-frequency = <10000000>;
+		spi-cpha;
+		spi-cs-setup-delay-ns = <25>;
+		spi-cs-hold-delay-ns = <25>;
+		/* Optional for polling; keep the host pin as an input. */
+		irq-gpios = <&hydrabus_header HYDRABUS_J2(5) GPIO_ACTIVE_HIGH>;
+	};
+};
